@@ -20,6 +20,20 @@
 
 이 폴더를 GitHub 저장소에 올리면 `.github/workflows/build.yml`이 GitHub의 Mac 서버에서 앱을 빌드합니다. Actions 탭의 실행 기록에서 화면 캡처와 서명 전 설치 파일(`.ipa`)을 받을 수 있습니다. 이 파일은 서명을 해야 아이폰에 설치됩니다.
 
+## TestFlight에 올리기
+
+유료 Apple 개발자 계정이 필요합니다. 저장소의 Settings → Secrets and variables → Actions에 아래 값을 등록한 뒤, Actions 탭에서 **TestFlight 업로드**를 실행합니다.
+
+| 종류 | 이름 | 값 |
+|---|---|---|
+| Variables | `BUNDLE_ID` | Apple 개발자 사이트에 등록한 앱 식별자 |
+| Variables | `TEAM_ID` | 개발자 계정의 팀 ID (10자리) |
+| Secrets | `ASC_KEY_ID` | App Store Connect API 키의 키 ID |
+| Secrets | `ASC_ISSUER_ID` | App Store Connect API의 Issuer ID |
+| Secrets | `ASC_KEY_P8` | 내려받은 `.p8` 파일의 내용 전체 |
+
+이 저장소는 공개되어 있으니 `.p8` 파일을 저장소에 올리지 마세요. Secrets에 등록한 값은 공개되지 않습니다.
+
 ## 구조
 
 - `SalesDashboard/Core`: 엑셀·CSV 읽기, 기간·할인율·환입율 계산. 화면과 무관합니다.

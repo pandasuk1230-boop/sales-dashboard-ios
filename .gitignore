@@ -4,3 +4,4 @@ Payload/
 out/
 .DS_Store
 xcuserdata/
+*.p8
