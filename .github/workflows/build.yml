@@ -1,0 +1,43 @@
+# Mac 없이 앱을 빌드한다. 결과(설치 파일, 화면 캡처)는 실행 기록의 Artifacts에서 받는다.
+name: 아이폰 앱 빌드
+on:
+  push:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: 핵심 로직 테스트
+        run: swift test
+      - name: 시뮬레이터에서 실행하고 화면 캡처
+        run: |
+          set -euo pipefail
+          xcodebuild -project SalesDashboard.xcodeproj -scheme SalesDashboard -configuration Debug \
+            -destination 'generic/platform=iOS Simulator' -derivedDataPath dd CODE_SIGNING_ALLOWED=NO build
+          ID=$(xcrun simctl list devices available -j | python3 -c "import json,sys; d=json.load(sys.stdin)['devices']; print([x['udid'] for k in sorted(d) if 'iOS' in k for x in d[k] if x['name'].startswith('iPhone')][-1])")
+          xcrun simctl bootstatus "$ID" -b
+          xcrun simctl install "$ID" dd/Build/Products/Debug-iphonesimulator/SalesDashboard.app
+          mkdir -p out
+          xcrun simctl launch "$ID" com.example.SalesDashboard
+          sleep 15
+          xcrun simctl io "$ID" screenshot out/light.png
+          xcrun simctl ui "$ID" appearance dark
+          sleep 4
+          xcrun simctl io "$ID" screenshot out/dark.png
+      - name: 아이폰용 설치 파일 (서명 전)
+        run: |
+          set -euo pipefail
+          xcodebuild -project SalesDashboard.xcodeproj -scheme SalesDashboard -configuration Release \
+            -destination 'generic/platform=iOS' -derivedDataPath dd CODE_SIGNING_ALLOWED=NO build
+          mkdir -p Payload out
+          cp -R dd/Build/Products/Release-iphoneos/SalesDashboard.app Payload/
+          zip -qr out/SalesDashboard-unsigned.ipa Payload
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: SalesDashboard
+          path: out
