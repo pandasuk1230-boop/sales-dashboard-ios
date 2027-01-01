@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<title>서식 뚝딱</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="apple-mobile-web-app-title" content="서식 뚝딱">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#f4f6fa" media="(prefers-color-scheme:light)">
+<meta name="theme-color" content="#12151b" media="(prefers-color-scheme:dark)">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f6fa,#12151b);--card:light-dark(#fff,#1c212a);--ink:light-dark(#1b2130,#eef1f7);--mute:light-dark(#5d6678,#a3adbf);--line:light-dark(#dce1ea,#303745);--go:light-dark(#2447a8,#86a3f5);--on:light-dark(#fff,#10182f);--soft:light-dark(#e7ecf8,#28324b);--bad:light-dark(#b3261e,#ff9d93)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;word-break:keep-all;overflow-wrap:anywhere;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent;padding-top:env(safe-area-inset-top)}
+button,input,select,textarea{font:inherit;color:inherit}button{border:0;background:none;min-height:44px;cursor:pointer;touch-action:manipulation;padding:0}
+:focus-visible{outline:3px solid var(--go);outline-offset:2px}
+h1,h2,h3,p{margin:0}[hidden]{display:none!important}
+.in{max-width:760px;margin:auto;padding-inline:max(18px,env(safe-area-inset-left)) max(18px,env(safe-area-inset-right))}
+#home{padding-bottom:calc(40px + env(safe-area-inset-bottom))}
+#home h1{font-size:30px;letter-spacing:-.02em;padding:22px 0 2px}
+#home h2{font-size:18px;margin:30px 0 10px}
+.sub{color:var(--mute);font-size:14px}
+.tip{background:var(--soft);border-radius:14px;padding:14px 16px;margin-top:16px;font-size:14px}.tip ol{margin:6px 0 0;padding-inline-start:20px}
+.list{background:var(--card);border-radius:16px;overflow:hidden}
+.file{display:flex;align-items:center}.file+.file{border-top:1px solid var(--line)}
+.file>button:first-child{flex:1;display:flex;gap:12px;align-items:center;text-align:start;padding:12px 0 12px 14px}
+.file i{width:12px;height:36px;border-radius:4px;flex:none}.file b{display:block;line-height:1.35}
+.dots{width:52px;font-size:22px;color:var(--mute)}
+.tp{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:12px}
+.tp button{background:var(--card);border-radius:16px;padding:12px;text-align:start;display:flex;flex-direction:column;gap:2px}
+.tp b{font-size:16px;line-height:1.35}.tp small{font-size:13px;line-height:1.4;color:var(--mute)}
+.mini{height:84px;overflow:hidden;background:#fff;border-radius:8px;margin-bottom:8px;border:1px solid #dce1ea;padding:6px;width:100%}
+.mini table{border-collapse:collapse;font-size:7px;line-height:1.5;color:#222;white-space:nowrap}.mini th{color:#fff;padding:1px 5px;font-weight:600}.mini td{border:1px solid #d9dde3;padding:1px 5px}.mini .n{text-align:end}
+.top{position:sticky;top:env(safe-area-inset-top);background:var(--bg);z-index:4}
+.top::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top);background:var(--bg)}
+.top .in{display:flex;align-items:center;gap:6px;padding-block:4px}
+.top .bk{font-weight:650;color:var(--go);padding-inline-end:10px;white-space:nowrap}
+.top h1{flex:1;font-size:17px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.seg{display:flex;background:var(--soft);border-radius:12px;padding:3px;margin:4px 0 12px}.seg button{flex:1;border-radius:9px;font-weight:650;min-height:40px}.seg [aria-selected=true]{background:var(--card)}
+#edit{padding-bottom:calc(110px + env(safe-area-inset-bottom))}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin-inline:-16px;padding-inline:16px}
+.paper{background:#fff;color:#222;border-radius:6px;padding:16px;overflow:hidden;box-shadow:0 1px 4px #0002}
+.paper button{color:inherit;text-align:start}
+.pt{display:block;width:100%;text-align:center!important;font-size:21px;font-weight:750;color:var(--dk)!important}
+.pi{display:grid;grid-template-columns:max-content minmax(0,1fr);width:100%;border:1px solid #c9ced4;border-width:1px 0 0 1px;margin:4px 0 12px;font-size:14px;max-width:100%}
+.pi>span{border:1px solid #c9ced4;border-width:0 1px 1px 0;padding:8px 10px;white-space:pre-wrap}.pi>span:nth-child(odd){background:var(--pl);font-weight:650;text-align:center}
+.ph{display:flex;justify-content:space-between;gap:20px;border:1px solid var(--dk);margin-bottom:12px;font-weight:750;background:var(--pl);color:var(--dk)}.ph b{background:var(--dk);color:#fff;padding:8px 18px}.ph span{padding:8px 12px;font-size:18px}
+@media(min-width:640px){.pi{grid-template-columns:repeat(2,max-content minmax(0,1fr))}}
+.pg{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+.pg th{background:var(--dk);color:#fff;padding:9px 10px;white-space:nowrap;font-weight:650}
+.pg td{border:1px solid #c9ced4;padding:0 10px;height:44px;white-space:nowrap;max-width:230px;overflow:hidden;text-overflow:ellipsis}
+.pg tbody tr{cursor:pointer}.pg tbody tr:active{background:#f0f3fa}
+.pg .n{text-align:end}.pg .c{text-align:center}.pg tfoot td{background:var(--pl);font-weight:700;border-top:2px solid #8a929c}
+.pg .low{color:#b3261e;background:#fbe3e0;font-weight:700}.pg .sun,.pg .neg{color:#c62828;font-weight:700}.pg .sat{color:#1f5fbf;font-weight:700}.pg .off{color:#5f6872;background:#eef0f2}
+.pg .rn{width:1px}.pg .rn button{min-width:44px;text-align:center;color:#4b5563}
+.nt{white-space:pre-wrap;margin-top:10px;font-size:14px;width:100%}
+.em{padding:22px 4px;text-align:center}.em p{margin-bottom:12px}
+.row{display:flex;flex-wrap:wrap;gap:8px}.row>*{flex:1 1 130px}
+.bt{border:1px solid var(--line);background:var(--card);border-radius:12px;font-weight:650;padding:8px 14px}
+.cta{background:var(--go);color:var(--on);border-radius:14px;font-weight:700;min-height:50px;padding:0 16px}
+.cta:disabled{opacity:.45}
+.red{color:var(--bad)}
+#bar{position:fixed;inset:auto 0 0;background:var(--bg);border-top:1px solid var(--line);padding:10px 0 calc(10px + env(safe-area-inset-bottom));z-index:3}#bar .in{display:flex;gap:10px}#bar button{flex:1;min-height:50px}
+.box{background:var(--card);border-radius:16px;padding:6px 16px;margin-bottom:22px}
+h3{font-size:16px;margin:0 0 8px}
+.cl{display:flex;align-items:center;gap:4px}.cl+.cl{border-top:1px solid var(--line)}.cl>button:first-child{flex:1;text-align:start;padding:9px 0;line-height:1.35}.cl b{display:block}
+.mv{width:42px;font-size:17px;color:var(--go)}.mv:disabled{opacity:.25}
+.sw{display:flex;flex-wrap:wrap;gap:6px 14px;padding:10px 0}.sw button{display:grid;justify-items:center;gap:3px;font-size:13px;width:48px}.sw i{width:40px;height:40px;border-radius:50%;border:3px solid var(--card)}.sw [aria-pressed=true] i{outline:3px solid var(--ink)}
+.op{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:54px}.op+.op{border-top:1px solid var(--line)}
+input[type=checkbox]{width:24px;height:24px;accent-color:var(--go);flex:none;margin:0}
+.fd{width:100%;border:1px solid var(--line);background:var(--bg);border-radius:12px;min-height:48px;padding:8px 12px}textarea.fd{min-height:88px;resize:vertical}input[type=date].fd,input[type=month].fd{appearance:none;-webkit-appearance:none;text-align:start}
+select.fd{min-height:48px}.op .fd{width:auto;max-width:60%}
+label.l,.l{display:block;font-size:14px;font-weight:650;margin:14px 0 5px}.l small{font-weight:400;color:var(--mute)}
+.num{display:flex;gap:8px}.num .bt{width:56px;flex:none;padding:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips button{border:1px solid var(--line);border-radius:22px;padding:0 16px;background:var(--bg)}.chips [aria-pressed=true]{background:var(--go);color:var(--on);border-color:var(--go);font-weight:700}
+.chips.s{gap:6px}.chips.s button{padding:0 12px}
+.auto{background:var(--soft);border-radius:12px;padding:10px 14px;margin-top:16px;font-size:15px;font-variant-numeric:tabular-nums}.auto div{display:flex;justify-content:space-between;gap:12px}.auto b{text-align:end}
+dialog{border:0;padding:0;background:var(--card);color:var(--ink);width:min(620px,100%);max-width:none;max-height:calc(92dvh - env(safe-area-inset-top));margin:auto auto 0;border-radius:18px 18px 0 0;overflow:auto;overscroll-behavior:contain}
+@media(min-width:700px){dialog{margin:auto;border-radius:18px}}dialog::backdrop{background:#0009}
+.dh{position:sticky;top:0;background:var(--card);display:flex;justify-content:space-between;align-items:center;padding:10px 18px 4px;z-index:1}.dh h2{font-size:19px}.dh button{color:var(--go);font-weight:700;padding-inline:10px;margin-inline-end:-10px}
+.db{padding:0 18px calc(22px + env(safe-area-inset-bottom))}.db .foot{margin-top:20px}
+.menu button{display:block;width:100%;text-align:start;min-height:52px;font-weight:600}.menu button+button{border-top:1px solid var(--line)}
+#toast{position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom));translate:-50% 0;background:var(--ink);color:var(--bg);padding:11px 18px;border-radius:12px;font-size:15px;z-index:99;max-width:88vw;width:max-content}#toast:empty{display:none}
+</style></head><body>
+<main id="home" class="in"></main>
+<main id="edit" hidden>
+<div class="top"><div class="in"><button class="bk" id="back">‹ 목록</button><h1 id="nm"></h1><button class="dots" id="more" aria-label="더 보기">⋯</button></div></div>
+<div class="in"><div class="seg" role="tablist"><button role="tab" data-tab="body">내용</button><button role="tab" data-tab="form">서식 바꾸기</button></div></div>
+<div id="view"></div>
+<div id="bar"><div class="in"><button class="bt" id="add">+ 한 줄 추가</button><button class="cta" id="out">엑셀로 저장</button></div></div>
+</main>
+<dialog id="dlg" aria-labelledby="dt"><div class="dh"><h2 id="dt"></h2><button id="dx">닫기</button></div><div class="db" id="db"></div></dialog>
+<input type="file" id="bf" hidden accept=".json,application/json">
+<div id="toast" role="status"></div>
+<script src="lib/fflate.js"></script>
+<script src="core.js"></script>
+<script src="app.js"></script>
+</body></html>
